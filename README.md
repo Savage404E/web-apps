@@ -4,6 +4,8 @@ Discover useful websites for work, learning, entertainment, and more.
 
 Web Apps is a Play Store-inspired directory featuring **559 websites across 15 categories**. Browse trending picks, search the catalog, and open sites directly.
 
+LIVE WEBSITE : https://savage404e.github.io/web-apps/
+
 ## Features
 
 - Browse websites by category
