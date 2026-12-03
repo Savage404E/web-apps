@@ -7,7 +7,7 @@ Web Apps is a Play Store-inspired directory featuring **559 websites across 15 c
 LIVE WEBSITE : https://savage404e.github.io/web-apps/
 
 ## Demo Picture
-https://raw.githubusercontent.com/Savage404E/web-apps/refs/heads/main/webapps.png
+![Web Apps preview](https://raw.githubusercontent.com/Savage404E/web-apps/refs/heads/main/webapps.png)
 
 ## Features
 
