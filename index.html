@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="Discover useful websites, handpicked for the way you work, learn, and play."
+    />
+    <title>Web Apps — A better place to find your next favorite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Web Apps home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>web<span class="brand-light">apps</span></span>
+        </a>
+
+        <div class="sidebar-label">DISCOVER</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="For you"><span class="nav-icon">⌂</span> For you</button>
+          <button class="nav-link" data-view="Trending"><span class="nav-icon">↗</span> Trending</button>
+          <button class="nav-link" data-view="New & notable"><span class="nav-icon">✳</span> New &amp; notable</button>
+          <button class="nav-link" data-view="Saved"><span class="nav-icon">♡</span> Saved <span class="saved-count" id="saved-count">0</span></button>
+        </nav>
+
+        <div class="sidebar-label category-label">CATEGORIES <span id="category-total"></span></div>
+        <nav class="category-nav" aria-label="Website categories">
+          <button class="category-link selected" data-category="All"><span class="category-dot all-dot">✦</span> All websites <span class="category-count" data-count-category="All"></span></button>
+          <button class="category-link" data-category="Productivity"><span class="category-dot productivity-dot">✳</span> Productivity <span class="category-count" data-count-category="Productivity"></span></button>
+          <button class="category-link" data-category="Design"><span class="category-dot design-dot">◒</span> Design &amp; creativity <span class="category-count" data-count-category="Design"></span></button>
+          <button class="category-link" data-category="Learning"><span class="category-dot learning-dot">⌘</span> Learning <span class="category-count" data-count-category="Learning"></span></button>
+          <button class="category-link" data-category="Entertainment"><span class="category-dot entertainment-dot">▶</span> Entertainment <span class="category-count" data-count-category="Entertainment"></span></button>
+          <button class="category-link" data-category="Gaming"><span class="category-dot gaming-dot">♢</span> Gaming <span class="category-count" data-count-category="Gaming"></span></button>
+          <button class="category-link" data-category="Lifestyle"><span class="category-dot lifestyle-dot">✿</span> Lifestyle <span class="category-count" data-count-category="Lifestyle"></span></button>
+          <button class="category-link" data-category="Developer tools"><span class="category-dot developer-dot">&lt;/&gt;</span> Developer tools <span class="category-count" data-count-category="Developer tools"></span></button>
+          <button class="category-link" data-category="Anime &amp; Manga"><span class="category-dot anime-dot">✧</span> Anime &amp; Manga <span class="category-count" data-count-category="Anime &amp; Manga"></span></button>
+          <button class="category-link" data-category="Movies &amp; TV"><span class="category-dot movies-dot">▶</span> Movies &amp; TV <span class="category-count" data-count-category="Movies &amp; TV"></span></button>
+          <button class="category-link" data-category="Music"><span class="category-dot music-dot">♫</span> Music <span class="category-count" data-count-category="Music"></span></button>
+          <button class="category-link" data-category="Social &amp; Community"><span class="category-dot social-dot">◎</span> Social &amp; Community <span class="category-count" data-count-category="Social &amp; Community"></span></button>
+          <button class="category-link" data-category="News &amp; Media"><span class="category-dot news-dot">▤</span> News &amp; Media <span class="category-count" data-count-category="News &amp; Media"></span></button>
+          <button class="category-link" data-category="Shopping"><span class="category-dot shopping-dot">◇</span> Shopping <span class="category-count" data-count-category="Shopping"></span></button>
+          <button class="category-link" data-category="Travel"><span class="category-dot travel-dot">↗</span> Travel <span class="category-count" data-count-category="Travel"></span></button>
+          <button class="category-link" data-category="Food &amp; Drink"><span class="category-dot food-dot">✿</span> Food &amp; Drink <span class="category-count" data-count-category="Food &amp; Drink"></span></button>
+        </nav>
+
+        <section class="curious-section" aria-label="Curious websites">
+          <div class="sidebar-label curious-label">CURIOUS</div>
+          <a class="sidebar-note" id="random-website-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discover a random website">
+            <span class="note-spark">✦</span>
+            <strong>Feeling curious?</strong>
+            <p>Find your next favorite website.</p>
+            <span class="random-site-cta">Surprise me <span aria-hidden="true">↗</span></span>
+          </a>
+        </section>
+        <div class="sidebar-bottom">
+          <div class="sidebar-footer">Made for curious people <span>✿</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+          <div class="breadcrumbs">Explore <span>/</span> <strong id="breadcrumb-current">For you</strong></div>
+          <section class="search-wrap" aria-label="Search websites">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search websites, categories, or something you love..." autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </section>
+          <div class="topbar-actions">
+            <button class="icon-button" id="scroll-to-top" type="button" aria-label="Scroll to top" title="Back to top">↑</button>
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">☼</button>
+            <button class="avatar" aria-label="Your profile">A</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="hero" aria-label="Featured website">
+            <div class="hero-copy">
+              <div class="feature-slide" id="feature-slide">
+                <div class="feature-label"><span>✦</span> <span id="featured-label">A RANDOM PICK FOR YOU</span></div>
+                <h2><em id="featured-title">something new.</em></h2>
+                <p id="featured-description">A fresh website to explore.</p>
+                <div class="featured-meta">
+                  <span class="featured-logo" id="featured-logo-wrap">
+                    <span id="featured-initial">W</span>
+                    <img id="featured-logo" alt="" />
+                  </span>
+                  <span class="featured-stats">
+                    <span><b>★</b> <span id="featured-rating">4.8</span></span>
+                    <span>↗ <span id="featured-visits">1.2k visits</span></span>
+                  </span>
+                </div>
+                <a class="hero-button" id="featured-link" href="#" target="_blank" rel="noopener noreferrer">Visit website <span>↗</span></a>
+              </div>
+              <div class="hero-pagination" id="hero-pagination" aria-label="Featured websites">
+                <button class="hero-arrow" type="button" data-step="-1" aria-label="Previous featured website">←</button>
+                <button class="hero-dot pagination-active" type="button" data-index="0" aria-label="Show featured website 1"></button>
+                <button class="hero-dot" type="button" data-index="1" aria-label="Show featured website 2"></button>
+                <button class="hero-dot" type="button" data-index="2" aria-label="Show featured website 3"></button>
+                <button class="hero-dot" type="button" data-index="3" aria-label="Show featured website 4"></button>
+                <small><span id="featured-current">01</span><b>/</b>04</small>
+                <button class="hero-arrow" type="button" data-step="1" aria-label="Next featured website">→</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="art-sun"></div>
+              <div class="art-card card-back"><span>your ideas</span><i>✳</i></div>
+              <div class="art-card card-front">
+                <div class="mini-window"><span></span><span></span><span></span></div>
+                <div class="mini-lines"><i></i><i></i><i></i></div>
+                <div class="mini-check">✓</div>
+              </div>
+              <div class="floating-note note-top">a little more focus <span>✦</span></div>
+              <div class="floating-note note-bottom"><span class="note-check">✓</span> make room to think</div>
+              <div class="art-flower flower-one">✿</div>
+              <div class="art-flower flower-two">✳</div>
+            </div>
+          </section>
+
+          <section class="category-section">
+            <div class="section-heading">
+              <div>
+                <h2>Explore by mood <span>✳</span></h2>
+              </div>
+              <button class="text-button" id="all-categories">All categories <span>→</span></button>
+            </div>
+            <div class="category-cards">
+              <button class="mood-card mood-productivity" data-category="Productivity">
+                <span class="mood-emoji">✳</span><span class="mood-name">Get things done</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+                <span class="mood-decoration">✦</span>
+              </button>
+              <button class="mood-card mood-design" data-category="Design">
+                <span class="mood-emoji">◒</span><span class="mood-name">Make something</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+                <span class="mood-decoration">✿</span>
+              </button>
+              <button class="mood-card mood-learning" data-category="Learning">
+                <span class="mood-emoji">⌘</span><span class="mood-name">Learn a little</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+                <span class="mood-decoration">✳</span>
+              </button>
+              <button class="mood-card mood-lifestyle" data-category="Lifestyle">
+                <span class="mood-emoji">✿</span><span class="mood-name">Feel inspired</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+                <span class="mood-decoration">✦</span>
+              </button>
+            </div>
+          </section>
+
+          <div class="discovery-sections" id="discovery-sections" hidden></div>
+
+          <section class="websites-section" id="websites">
+            <div class="section-heading website-heading">
+              <div>
+                <h2 id="list-title">Trending this week <span class="trending-spark">↗</span></h2>
+              </div>
+              <div class="section-controls">
+                <div class="sort-control">
+                  <span>Sort by</span>
+                  <select id="sort-select" aria-label="Sort websites">
+                    <option value="popular">Popular</option>
+                    <option value="newest">Newest</option>
+                    <option value="az">A to Z</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="website-grid" id="website-grid"></div>
+            <div class="view-all-wrap">
+              <button class="view-all-button" id="view-all">Show all websites <span>↓</span></button>
+            </div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span>✿</span>
+              <h3>No websites found just yet</h3>
+              <p>Try a different search or explore another category.</p>
+              <button id="clear-filters">Show all websites</button>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>Good things are out there. <b>Go find them.</b></span>
+            <span>© <span id="copyright-year"></span> Web Apps <i>✳</i></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
